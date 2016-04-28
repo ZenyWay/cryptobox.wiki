@@ -4,9 +4,9 @@
 ## introduction			
 ### what is a cryptobox?		
 a cryptobox is a zero-knowledge, offline-first, replicating, distributed document storage.
-cryptobox runs in user-agents such as browsers, desktop, mobile or node apps..
-"cryptobox allows to transparently store, retrieve, synchronize and share documents
-between cryptobox user-agents in all confidentiality at the sole discretion of its user."	
+cryptobox runs in user-agents such as browsers, desktop, mobile or node apps.
+cryptobox allows to transparently store, retrieve, synchronize and share documents
+between cryptobox user-agents in all confidentiality at the sole discretion of its user.
 			
 cryptobox is a zero-knowledge open-source solution.
 it is transparently specified to ensure that only the user can access the documents stored in a cryptobox.
