@@ -23,12 +23,13 @@ cryptobox is offline-first: documents are always available, whether user-agents 
 replication (synchronization) between user-agents runs transparently when online.
 			
 ### content		
-this document currently specifies the cryptobox administration server endpoints and corresponding cryptobox interaction.	
-it provides a brief overview of the cryptobox architecture,
-a review of the [threat model assumptions](https://github.com/ZenyWay/cryptobox/wiki/Threat-Model)
-and of the [key elements of the cryptobox architecture, and explains how these help mitigate identified threats](https://github.com/ZenyWay/cryptobox/wiki/Architecture).
-it also details the procedures for registering new accounts and new user agents.
-documentation of the cryptobox API is currently missing and will be added in a future version of this document.	
+this document currently specifies the cryptobox administration server endpoints and corresponding cryptobox interaction:
+* this introduction includes a brief overview of the cryptobox architecture,
+* [Threat Model](https://github.com/ZenyWay/cryptobox/wiki/Threat-Model) reviews the threat model assumptions
+* [Architecture](https://github.com/ZenyWay/cryptobox/wiki/Architecture) reviews the key elements of the cryptobox architecture, and explains how these help mitigate identified threats.
+* [REST API](https://github.com/ZenyWay/cryptobox/wiki/REST-API) describes the endpoints, allowed methods and responses of the administration server API
+* [Protocol](https://github.com/ZenyWay/cryptobox/wiki/Protocol) details the procedures for registering new accounts and new user agents.
+* [Javascript API](https://github.com/ZenyWay/cryptobox/wiki/Javascript-API) is not yet available and will be added in a future version of this document.	
 
 ## architecture overview			
 a cryptobox system is composed of cryptobox user-agents, a cryptobox administration server, and a CouchDB instance (or cluster)
