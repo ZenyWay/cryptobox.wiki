@@ -42,7 +42,7 @@ the system is specified to ensure that user-agents have exclusive control over i
 		
 | layer | user-agent data | user-agent control | network link | server |
 |-------|-----------------|--------------------|--------------|--------|
-| cryptobox API | reactive API | user account and user account registration and access control; management of encryption and storage layers | ↔ | thin REST API |
+| cryptobox API | reactive API | user account and user-agent registration and access control; management of encryption and storage layers | ↔ | thin REST API |
 | encryption | openpgp | openpgp keyring | (n/a) | nodejs |
 | storage & sync | PouchDB | replication | ↔ | CouchDB (*) |
 
