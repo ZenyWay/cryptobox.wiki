@@ -25,7 +25,7 @@ replication (synchronization) between user-agents runs transparently when online
 ### content		
 this document currently specifies the cryptobox administration server endpoints and corresponding cryptobox interaction:
 * this introduction includes a brief overview of the cryptobox architecture,
-* [Threat Model](https://github.com/ZenyWay/cryptobox/wiki/Threat-Model) reviews the threat model assumptions
+* [Threat Model](https://github.com/ZenyWay/cryptobox/wiki/Threat-Model) reviews the threat model assumptions and provides a list of necessary but not sufficient prerequisites
 * [Architecture](https://github.com/ZenyWay/cryptobox/wiki/Architecture) reviews the key elements of the cryptobox architecture, and explains how these help mitigate identified threats.
 * [REST API](https://github.com/ZenyWay/cryptobox/wiki/REST-API) describes the endpoints, allowed methods and responses of the administration server API
 * [Protocol](https://github.com/ZenyWay/cryptobox/wiki/Protocol) details the procedures for registering new accounts and new user agents.
