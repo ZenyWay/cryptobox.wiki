@@ -29,7 +29,7 @@ this document currently specifies the cryptobox administration server endpoints 
 * [Architecture](https://github.com/ZenyWay/cryptobox/wiki/Architecture) reviews the key elements of the cryptobox architecture, and explains how these help mitigate identified threats.
 * [REST API](https://github.com/ZenyWay/cryptobox/wiki/REST-API) describes the endpoints, allowed methods and responses of the administration server API
 * [Protocol](https://github.com/ZenyWay/cryptobox/wiki/Protocol) details the procedures for registering new accounts and new user agents.
-* [Javascript API](https://github.com/ZenyWay/cryptobox/wiki/Javascript-API) is not yet available and will be added in a future version of this document.	
+* [Javascript API](https://github.com/ZenyWay/cryptobox/wiki/Javascript-API) details the Javascript software interface for creating, retrieving and interacting with a cryptobox.
 
 ## architecture overview			
 a cryptobox system is composed of cryptobox user-agents, a cryptobox administration server, and a CouchDB instance (or cluster)
