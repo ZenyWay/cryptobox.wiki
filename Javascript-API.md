@@ -47,9 +47,7 @@ function onLogin (credentials) {
       console.log('authorization secret: ', cb.info().secret)
     } else { // successfully logged in
       cb.read(Observable.of({}))  // empty range => fetch all docs
-      .subscribe(docs => {
-        console.log(docs)
-      })
+      .subscribe(docs => console.log(docs))
     }
   })
   .catch(err => console.log(err))
@@ -254,9 +252,7 @@ CRYPTOBOXES.access(credentials)
     console.log('authorization secret: ', cb.info().secret)
   } else { // successfully logged in
     cb.read(Observable.of({})) // empty range => fetch all docs
-    .subscribe(docs => {
-      console.log(docs)
-    })
+    .subscribe(docs => console.log(docs))
   }
 })
 .catch(err => console.log(err))
@@ -344,9 +340,7 @@ retrieve all documents
 
 ```javascript
 cb.read(Observable.of({})) // empty range => fetch all docs
-.subscribe(docs => {
-  console.log(docs)
-})
+.subscribe(docs => console.log(docs))
 ```
 
 ## <a name="cb_write"></a> `CryptoBox.write()` method
@@ -407,9 +401,7 @@ cb.write(cb
     return doc
   }))
 )
-.subscribe(res => {
-  console.log(res)
-})
+.subscribe(res => console.log(res))
 ```
 
 ## <a name="cb_channel"></a> `CryptoBox.channel()` method
