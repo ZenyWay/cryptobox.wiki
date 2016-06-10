@@ -11,6 +11,7 @@ The CryptoBox API can be conceptually split in
 - [`Cryptoboxes`](#cryptoboxes) interface
   - [`Cryptoboxes.create()`](#cryptoboxes_create) method
   - [`Cryptoboxes.access()`](#cryptoboxes_access) method
+  - [`Cryptoboxes.config` object](#cryptoboxes_config)
 - [`CryptoBox`](#cb) interface
   - [`CryptoBox.read()`](#cb_read) method
   - [`CryptoBox.write()`](#cb_write) method
@@ -24,7 +25,7 @@ import cb from 'cryptobox'
 
 const CRYPTOBOXES = cb({
   url: 'cryptobox.mydomain.com/admin',
-  id: 'user agent identifier'
+  agent: 'user agent identifier'
 })
 
 // called when user submits signup form with verified passphrase
@@ -75,7 +76,7 @@ mandatory factory configuration object, with the following mandatory properties:
 Protocol defaults to `https` which is the only accepted possibility.
 
 the `config` object may also include the following optional properties:
-* `id: string` identification string of the calling user agent.
+* `agent: string` identification string of the calling user agent.
 defaults to a user agent signature based on available web APIs,
 or to a random UUID.
 * TBD.
@@ -91,8 +92,8 @@ TBD
 An object instance that implements the [`Cryptoboxes`](#cryptoboxes) interface.
 
 #### Exceptions
-* `INVALID_URL` if the `url` property is missing, not a `string`,
-or the url protocol is defined but not `https`.
+* `invalid argument` when the config object is missing
+or not of type {url: string, agent: string}.
 
 ### Example
 ```javascript
@@ -100,7 +101,7 @@ import cb from 'cryptobox'
 
 const CRYPTOBOXES = cb({
   url: 'cryptobox.mydomain.com/admin',
-  id: 'user agent identifier'
+  agent: 'user agent identifier'
 })
 ```
 
@@ -123,7 +124,7 @@ These procedures specifically require two successive calls to this interface:
 the first method call respectively requests a new account or authorization of
 a new user agent,
 * `Cryptoboxes.access()`: the second method call eventually retrieves
-the requested cryptobox and should be called after 
+the requested cryptobox and should be called after
 successful email verification (new account) or user agent authorization.
 
 If the user agent is already registered and authorized for access
@@ -135,7 +136,7 @@ which invariably require valid credentials
 to return a [`CryptoBox`](#cb) instance.
 
 Regardless of successful authentication with valid credentials,
-returned [`CryptoBox`](#cb) instances can nonetheless eventually be locked, 
+returned [`CryptoBox`](#cb) instances can nonetheless eventually be locked,
 i.e. their methods systematically raise an `UNAUTHORIZED` error:
 * when the [`CryptoBox`](#cb) is pending email verification or
 user agent authorization,
@@ -150,7 +151,7 @@ e.g. after successful user agent authorization.
 ### Methods
 - [`Cryptoboxes.access()` method](#cryptoboxes_access)
 - [`Cryptoboxes.create()` method](#cryptoboxes_create)
-- [`Cryptoboxes.info()` method](#cryptoboxes_info)
+- [`Cryptoboxes.config` method](#cryptoboxes_config)
 
 ## <a name="cryptoboxes_create"></a> `Cryptoboxes.create()` method
 ### Description
@@ -173,7 +174,7 @@ Cryptoboxes.create(credentials: object, options?: object): Promise<CryptoBox>
 #### Parameters
 ##### `credentials: object`
 The `credentials` object should include the following properties:
-* `email: string` the user's email
+* `id: string` the user's id, e.g. email
 * `secret: string` the user's secret passphrase.
 the passphrase should be verified before calling this method,
 i.e. it would typically have to be entered twice by the user.
@@ -228,7 +229,7 @@ Cryptoboxes.access(credentials: object, options?: object): Promise<CryptoBox>
 #### Parameters
 ##### `credentials: object`
 The `credentials` object should include the following properties:
-* `email: string` the user's email
+* `id: string` the user's id, e.g. email
 * `secret: string` the user's secret passphrase.
 
 ##### `options?: object`
@@ -258,13 +259,14 @@ CRYPTOBOXES.access(credentials)
 .catch(err => console.log(err))
 ```
 
-## <a name="cryptoboxes_info"></a> `Cryptoboxes.info()` method
+## <a name="cryptoboxes_config"></a> `Cryptoboxes.config` object
 ### Description
-get a copy of the configuration data the Cryptoboxes instance was created with.
+an immutable copy of the configuration data
+the Cryptoboxes instance was created with.
 
 ### Syntax
 ```javascript
-Cryptoboxes.info(): object
+Cryptoboxes.config: { url: string, agent: string }
 ```
 
 #### Parameters
@@ -332,7 +334,7 @@ if not specified by the input reference.
 #### Exceptions
 * `INVALID_REFERENCE` when the input `Observable` supplies an element
 that is not a [`Ref`](#cb_ref) instance
-or a collection of [`Ref`](#cb_ref) instances 
+or a collection of [`Ref`](#cb_ref) instances
 * `UNAUTHORIZED` when the `Cryptobox` is locked
 
 ### example
@@ -409,7 +411,7 @@ cb.write(cb
 
 ### Syntax
 ```javascript
-CryptoBox.channel(): 
+CryptoBox.channel():
 ```
 
 #### Parameters
@@ -428,7 +430,7 @@ CryptoBox.channel():
 
 ### Syntax
 ```javascript
-CryptoBox.(): 
+CryptoBox.():
 ```
 
 #### Parameters
